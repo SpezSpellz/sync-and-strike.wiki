@@ -11,3 +11,7 @@ fix: make the health bar size appropriate
 feat: add enemy animation
 
 refactor: change the sprite setting
+
+### Source:
+
+https://www.conventionalcommits.org/en/v1.0.0/
