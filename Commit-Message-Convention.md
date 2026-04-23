@@ -1,0 +1,13 @@
+commit overhead | description
+ -- | --
+fix: | for fixing bugs
+feat: | for developing features
+refactor: | for refactoring feature that already exists
+
+## Example:
+
+fix: make the health bar size appropriate
+
+feat: add enemy animation
+
+refactor: change the sprite setting
