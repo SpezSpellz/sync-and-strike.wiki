@@ -53,7 +53,7 @@ using Reinforcement Learning
     over time.
 
     Our target users are gamers who wants a reliable and lifelike teammate / enemy for an engaging fight in-game.
-* **Expected Impact:** [Value delivered to end users].
+* **Expected Impact:** With our game, we hope to be able offer a fun experience for gamers when interacting with our immersive and life-like enemies and companions.
 
 For this part we will focus on the enemy agent system.  
 
@@ -86,9 +86,24 @@ For this part we will focus on the enemy agent system.
 * **Fairness Analysis:** No sensitive features.
 
 ### 2. Model Training & Experimentation
-* **Methodology:** [Preprocessing, architecture, and validation steps].
-* **ML-agents Experimentation:** [Summary of at least three versions/runs].
-* **Selection Justification:** [Why the final model was chosen].
+* **Methodology:** For training, we used reinforcement learning, preprocessing by cliping to -1 to 1. Rewards given when heading towards enemy, reducing enemy health, and winning, and negative reward given for running away from enemy and health lost, or death.  
+* **ML-agents Experimentation:**  
+
+For the first run, I trained it on a random acting agent, this is because it's pretty simple to program.  
+
+After doing this, while it does attack, it doesn't work very well and the player can easily beat it.  
+
+For the second run, I trained it on a rule based agent that will pathfind toward the AI agent and spam attacks.  
+
+
+When training using this approach, it takes a very long time to train.  
+After doing this, the AI seems to act weirdly when facing a real player, it's like following some kind of predetermined script causing it to appear unlifelike and not challenging.  
+
+For the final run, I mixed the two approach by interlacing the two types of bots between rounds.  
+
+After training this run, The bot was very fun to fight, it is very lifelike and can fight well and is pretty challenging.  
+
+* **Selection Justification:** The final model was chosen because it is challenging enough to be fun and not dumb-looking unlike the adversarial-like ones trained solely using rule-based agent. 
 
 ### 3. Explainability & Reasoning
 * **Global Explainability:** [Feature importance or decision boundaries].
@@ -103,7 +118,8 @@ For this part we will focus on the enemy agent system.
 ## PART C: UI-Model Interface
 
 ### 1. UI Design & Mockups
-* [Insert Wireframes/Mockups showing AI uncertainty and feedback loops].
+* For the UI, we use standard game interface, AI will do automation (playing as companions/enemies automatically).
+Moves the player made will affect their position/velocity allowing the AI agent to calculate its next moves.
 
 ### 2. Interface Contract
 * **Request Payload (JSON Schema):**
