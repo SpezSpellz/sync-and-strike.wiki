@@ -85,7 +85,7 @@ The retraining pipeline supports incremental learning by training on smaller bat
 ## PART B: Proof-of-Concept ML Implementation
 
 ### 1. Data Exploration & Fairness
-* **Data Characteristics:** vectors of position / velocities, character orientation.
+* **Data Characteristics:** vectors of position / velocities.
 * **Fairness Analysis:** No sensitive features.
 
 ### 2. Model Training & Experimentation
@@ -110,7 +110,23 @@ After training this run, The bot was very fun to fight, it is very lifelike and 
 * **Selection Justification:** The final model was chosen because it is challenging enough to be fun and not dumb-looking unlike the adversarial-like ones trained solely using rule-based agent. 
 
 ### 3. Explainability & Reasoning
-* **Global Explainability:** The model primarily relies on spatial and movement-related features to make decisions during gameplay. The most influential features include the X and Y coordinates of both the player and enemy, movement velocities, and character orientation (`isFlipped`). These inputs help the model determine relative positioning, distance, attack range, and movement direction. Decision boundaries are mainly formed around combat distance, vertical positioning, and movement prediction, allowing the AI to adapt its actions based on the current game state.
+* **Global Explainability:** The model primarily relies on spatial and movement-related features to make decisions during gameplay. The most influential features include the X and Y coordinates of both the player and enemy and their movement velocities. These inputs help the model determine relative positioning, distance, attack range, and movement direction. Decision boundaries are mainly formed around combat distance, vertical positioning, and movement prediction, allowing the AI to adapt its actions based on the current game state.  
+To help explain the model, we plot some graph using PCA and created a smaller inherently explainable models and trained it on the output of our model to get an idea of how it works:  
+
+For the flip attribute:
+![](./images/pca_flipped.png)  
+you can see a clear dividing line.  
+![](./images/flip_tree.png)  
+From the tree we can see it is mainly based on the enemy x position and self position x.  
+
+For the moves attribute:
+![PCA moves](images/pca_moves.png)
+I was a bit surprised when I see how orderly it seems and how there seems to be mainly two moves used.  
+To get more info I looked at the tree:  
+![Moves Tree](images/moves_tree.png)
+
+Interesting it only mainly uses, Walk Forward, Horizontal Slash, and Vertical Slash. The most influential attributes are the enemy positions and self positions, and self x velocity.  
+
 * **Prediction Reasoning:** 
 1. ![](images/explain1.png)
 Here we can see that the model choosing **Horizontal Slash** based on mainly the x coordinates of enemies and self. This is because horizontal slash has a certain range requirements.  Furthermore, the Y coordinates is also considered because the move has very small height compared to vertical slash.  
