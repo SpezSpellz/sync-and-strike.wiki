@@ -90,7 +90,42 @@ The retraining pipeline supports incremental learning by training on smaller bat
 
 ### 2. Model Training Implementation
 * **Methodology:** For training, we used reinforcement learning, preprocessing by cliping to -1 to 1. Rewards given when heading towards enemy, reducing enemy health, and winning, and negative reward given for running away from enemy and health lost, or death.  
-* **ML-agents Experimentation:**  
+* **Hyperparameters:**
+```yaml
+behaviors:
+  Basic:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 64
+      buffer_size: 512
+      learning_rate: 0.0003
+      beta: 0.005
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+      learning_rate_schedule: linear
+    network_settings:
+      normalize: false
+      hidden_units: 64
+      num_layers: 3
+      vis_encode_type: simple
+    reward_signals:
+      extrinsic:
+        gamma: 0.9
+        strength: 1.0
+    keep_checkpoints: 5
+    max_steps: 50000000
+    time_horizon: 64
+    summary_freq: 2000
+```
+* **Training loop:**  
+For training, we run a simulation simulating the agent fighting another agent. The other agent are of different types as shown below in the experimentation summary.  
+We give reward on enemy health lost, closing the distance, and winning the round.
+We subtract reward when the agent died, the agent retreats, or the agent loses health.   
+Once the agent or the enemy died or time is up, we reset the environment and start a new round and repeat.  
+The rest follows standard PPO training.  
+
+* **ML-agents Versioning and Experimentation:**  
 
 ![image](./images/ai-enabled-summary.png)
 
