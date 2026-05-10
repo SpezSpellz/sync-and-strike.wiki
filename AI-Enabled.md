@@ -1,6 +1,6 @@
 # 01219462 Software Engineering for AI-Enabled System: Final Project
 **Academic Year:** 2567 (2024-2025)  
-**Project Title:** Turn-Based Fighting Game with AI companion
+**Project Title:** Turn-Based Fighting Game with AI companion using Reinforcement Learning
 using Reinforcement Learning  
 **GitHub Repository:** https://github.com/SpezSpellz/sync-and-strike
 
