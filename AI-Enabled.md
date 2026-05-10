@@ -111,7 +111,97 @@ After training this run, The bot was very fun to fight, it is very lifelike and 
 * **Prediction Reasoning:** [SHAP/LIME output for 3 test cases, explained for non-technical users].
 
 ### 4. Model Deployment
-* **API Documentation:** model is embedded internally inside the game, but for API's sake is also available using the main.py fastapi see [INSERT FastAPI docs here] for documentation.
+* **API Documentation:**
+
+While the model is primarily embedded within the game engine for low-latency performance, this **FastAPI** service (`main.py`) provides an external interface for remote inference and model interpretability.
+
+### Endpoints Summary
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| **GET** | `/` | Web interface for manual inference testing. |
+| **POST** | `/predict` | Predicts the next game action based on state data. |
+| **POST** | `/explain` | Generates a SHAP visualization explaining a specific prediction. |
+
+---
+
+### Detailed Documentation
+
+### 1. Predict Action
+
+**`POST /predict`**
+
+Calculates the optimal move, jump parameters, and knockback (KB) values based on the current spatial state of both the player and the enemy.
+
+#### Request Body
+
+```json
+{
+  "data": [pos_x, pos_y, vel_x, vel_y, e_pos_x, e_pos_y, e_vel_x, e_vel_y]
+}
+
+```
+
+*All values should be passed as `float`.*
+
+#### Success Response (Example)
+
+```json
+{
+  "isFlipped": false,
+  "isFlippedIndex": 1,
+  "move": "Dash",
+  "move_index": 2,
+  "kb_power": 0.85,
+  "kb_direction": 3.14159,
+  "jump_power": 1.2,
+  "jump_direction": 1.5707
+}
+
+```
+
+---
+
+### 2. Explain Prediction (SHAP)
+
+**`POST /explain`**
+
+Analyzes the contribution of each input feature toward a specific output using SHAP (SHapley Additive exPlanations). Returns a **waterfall plot** in SVG format.
+
+#### Request Body
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `data` | `list[float]` | The 8-element state vector (same as `/predict`). |
+| `target` | `string` | The specific output key to explain (e.g., `"jump_power"`). |
+| `index` | `integer` | The index of the specific class or continuous output. |
+
+```json
+{
+  "data": [10.5, 2.0, 0.1, -0.5, 15.0, 2.0, 0.0, 0.0],
+  "target": "move",
+  "index": 0
+}
+
+```
+
+#### Response
+
+* **Type:** `image/svg+xml`
+* **Content:** A visual breakdown showing which features (e.g., `Enemy X` or `Self Velocity Y`) most influenced the model's decision for the requested target.
+
+---
+
+### Feature Mapping
+
+When using the `/explain` endpoint, the following feature names are mapped to your input vector:
+
+1. **Self X / Y**: Current player coordinates.
+2. **Self Velocity X / Y**: Current player momentum.
+3. **Enemy X / Y**: Current opponent coordinates.
+4. **Enemy Velocity X / Y**: Current opponent momentum.
+
+
 * **Scalability:** Runs on a per player basis on the client, horizontally scales by default no need for servers.
 
 ---
@@ -130,7 +220,7 @@ Moves the player made will affect their position/velocity allowing the AI agent 
 
 ### 3. Interface Testing
 * **Scenarios:** [Description and results of at least three test scenarios].
-* **Integration Challenges:** [How challenges were resolved].
+* **Integration Challenges:** nil
 
 ---
 
