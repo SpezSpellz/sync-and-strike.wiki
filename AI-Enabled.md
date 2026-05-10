@@ -9,7 +9,7 @@ using Reinforcement Learning
 | :--- | :--- | :--- |
 | Pawat Sarnchawanakit | 6610545898 | Data Scientist + Software Engineer |
 | Jiramate Kedmake | 6610545201 | Software Engineer |
-| [Name 3] | [ID 3] | Software Engineer |
+| Yutivich Tun-ueng | 6610545910 | Software Engineer |
 
 ---
 
