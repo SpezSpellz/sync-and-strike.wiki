@@ -4,6 +4,7 @@ fix: | for fixing bugs
 feat: | for developing features
 chore: | for adding data to the existing feature
 refactor: | for refactoring feature that already exists
+docs: | for creating/editing documents.
 
 ## Example:
 
