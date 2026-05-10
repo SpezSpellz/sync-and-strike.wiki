@@ -79,7 +79,6 @@ For this part we will focus on the enemy agent system.
 * **Feedback Mechanism:** There will be a simple prompt after each time the AI companion has chosen a move to ask whether the move is good or not.
 * **Monitoring Plan:** A monitoring page in made in Unity will be used to observe AI and gameplay performance metrics such as win rate, match results, and AI companion contribution. The collected data will help evaluate AI effectiveness vs other AI that is not RL and personally trained by the player.
 * **Feedback Loop:** Gameplay data from matches is continuously collected and stored in a circular buffer containing recent gameplay samples such as player actions, AI decisions, positions, and match outcomes. Older samples are gradually replaced by newer data to keep the training dataset relevant to current player behavior.
-
 The retraining pipeline supports incremental learning by training on smaller batches of newly collected data first, allowing players to observe AI improvements earlier instead of waiting for large datasets. Performance metrics such as win rate and contribution are monitored through the Unity monitoring interface and used to identify behaviors that require further retraining and balancing.
 ---
 
