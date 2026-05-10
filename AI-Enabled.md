@@ -108,7 +108,13 @@ After training this run, The bot was very fun to fight, it is very lifelike and 
 
 ### 3. Explainability & Reasoning
 * **Global Explainability:** [Feature importance or decision boundaries].
-* **Prediction Reasoning:** [SHAP/LIME output for 3 test cases, explained for non-technical users].
+* **Prediction Reasoning:** 
+1. ![](images/explain1.png)
+Here we can see that the model choosing **Horizontal Slash** based on mainly the x coordinates of enemies and self. This is because horizontal slash has a certain range requirements.  Furthermore, the Y coordinates is also considered because the move has very small height compared to vertical slash.  
+2. ![](images/explain2.png)
+For isFlipped, it mainly uses Enemy X and Self X to orient itself towards the enemy, you can see how input differ from previous example. Y coords is also used as it may want to dodge an attack when the agent is falling in front of the enemy by dashing.  
+3. ![](images/explain3.png)
+This uses same input as last explanation but I want to look at jump direction. you can see once again the X coordinates dominate as maybe if you are close enough, you might just want to attack instead but you might want to escape if you can't close the distance, the y coordinates is usedas well for the same reason above. the velocities are used a little to help predict where the enemy might go next.
 
 ### 4. Model Deployment
 * **API Documentation:**
