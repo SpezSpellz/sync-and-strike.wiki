@@ -15,7 +15,7 @@ using Reinforcement Learning
 
 ## PART A: AI-Enabled System Design
 
-### 1. Project Definition
+## 1. Project Definition
 * **Motivation:**  
     Many games that include companions that fight alongside the player  
     However, these companions often:
@@ -57,32 +57,36 @@ using Reinforcement Learning
 
 For this part we will focus on the enemy agent system.  
 
-### 2. System Objectives (MAC)
-* **System Goals:** Able to fight well against users.  
-* **Leading Indicators:** Damage taken : Damage received ratio, k/d ratio  
-* **User Outcomes:** User able to have a fun challenging fight against the agenet. 
+## 2. System Components Design
 
-### 3. AI Component Design
+### 2.1 System Objectives
+* **System Goals:** The enemy AI must be able to fight well against users, and the companion AI must be able to learn and adapt to the player preferences.
+* **Leading Indicators:** Damage taken : Damage received ratio, k/d ratio  
+* **User Outcomes:** User able to have a fun challenging fight against the enemy AI agent. 
+
+### 2.2 AI Component Design
 * **Problem Identification:** What moves the enemy agent has to make to be able to fight against a player in a life-like fashion and be challenging.
 * **AI Canvas / MLOps Stack Canvas:** [Attach or link your diagram here].
 * **Risk Analysis:** * **REQ/ENV/SPEC:**
     * **Fault Tree Analysis (FTA):** [Minimum Cut Sets and mitigation strategies].
 
-### 4. User Interaction & Intelligence Experience
-* **Interaction Design:** Automation.
+### 2.3 User Interaction & Intelligence Experience
+* **Interaction Design:** Automation (for enemy) Automation with feedback prompt after each move chosen (for companion)
 * **Deployment Location:** Embedded since this is a single-player game with offline support and the model is pretty light.
 * **Operational Considerations:** The model must not be too large < 300MB and speed need not be too slow < 3 seconds per inference.
 
-### 5. Feedback & Monitoring
-* **Feedback Mechanism:** [How users provide feedback after predictions].
-* **Monitoring Plan:** [Metrics and tools for production monitoring].
+### 2.4 Feedback & Monitoring
+* **Feedback Mechanism:** There will be a simple prompt after each time the AI companion has chosen a move to ask whether the move is good or not.
+* **Monitoring Plan:** A monitoring page in made in Unity will be used to observe AI and gameplay performance metrics such as win rate, match results, and AI companion contribution. The collected data will help evaluate AI effectiveness vs other AI that is not RL and personally trained by the player.
+* **Feedback Loop:** Gameplay data from matches is continuously collected and stored in a circular buffer containing recent gameplay samples such as player actions, AI decisions, positions, and match outcomes. Older samples are gradually replaced by newer data to keep the training dataset relevant to current player behavior.
 
+The retraining pipeline supports incremental learning by training on smaller batches of newly collected data first, allowing players to observe AI improvements earlier instead of waiting for large datasets. Performance metrics such as win rate and contribution are monitored through the Unity monitoring interface and used to identify behaviors that require further retraining and balancing.
 ---
 
 ## PART B: Proof-of-Concept ML Implementation
 
 ### 1. Data Exploration & Fairness
-* **Data Characteristics:** vectors of position / velocities.
+* **Data Characteristics:** vectors of position / velocities, character orientation.
 * **Fairness Analysis:** No sensitive features.
 
 ### 2. Model Training & Experimentation
@@ -107,7 +111,7 @@ After training this run, The bot was very fun to fight, it is very lifelike and 
 * **Selection Justification:** The final model was chosen because it is challenging enough to be fun and not dumb-looking unlike the adversarial-like ones trained solely using rule-based agent. 
 
 ### 3. Explainability & Reasoning
-* **Global Explainability:** [Feature importance or decision boundaries].
+* **Global Explainability:** The model primarily relies on spatial and movement-related features to make decisions during gameplay. The most influential features include the X and Y coordinates of both the player and enemy, movement velocities, and character orientation (`isFlipped`). These inputs help the model determine relative positioning, distance, attack range, and movement direction. Decision boundaries are mainly formed around combat distance, vertical positioning, and movement prediction, allowing the AI to adapt its actions based on the current game state.
 * **Prediction Reasoning:** 
 1. ![](images/explain1.png)
 Here we can see that the model choosing **Horizontal Slash** based on mainly the x coordinates of enemies and self. This is because horizontal slash has a certain range requirements.  Furthermore, the Y coordinates is also considered because the move has very small height compared to vertical slash.  
