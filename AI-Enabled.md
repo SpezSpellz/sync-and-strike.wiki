@@ -67,10 +67,10 @@ For this part we will focus on the enemy agent system.
 ### 2.2 AI Component Design
 * **Problem Identification:** What moves the enemy agent has to make to be able to fight against a player in a life-like fashion and be challenging.
 * **AI Canvas:**
-<img width="829" height="1043" alt="image" src="https://github.com/user-attachments/assets/4aea00e5-89ef-4759-8575-a8cbdfdd87c2" />
+![](images/ai-canvas.png)
 
 * **MLOps Stack Canvas:**
-<img width="820" height="544" alt="image" src="https://github.com/user-attachments/assets/8073eec9-622c-4c9a-8931-88a1abc655a0" />
+![](images/mlops-canvas.png)
 
 * **Risk Analysis:** * **REQ/ENV/SPEC:**
     * **Fault Tree Analysis (FTA):** [Minimum Cut Sets and mitigation strategies].
