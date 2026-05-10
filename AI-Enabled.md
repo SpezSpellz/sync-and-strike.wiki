@@ -89,19 +89,20 @@ For this part we will focus on the enemy agent system.
 * **Methodology:** For training, we used reinforcement learning, preprocessing by cliping to -1 to 1. Rewards given when heading towards enemy, reducing enemy health, and winning, and negative reward given for running away from enemy and health lost, or death.  
 * **ML-agents Experimentation:**  
 
+![image](./images/ai-enabled-summary.png)
+
 For the first run, I trained it on a random acting agent, this is because it's pretty simple to program.  
 
 After doing this, while it does attack, it doesn't work very well and the player can easily beat it.  
 
 For the second run, I trained it on a rule based agent that will pathfind toward the AI agent and spam attacks.  
 
-
 When training using this approach, it takes a very long time to train.  
 After doing this, the AI seems to act weirdly when facing a real player, it's like following some kind of predetermined script causing it to appear unlifelike and not challenging.  
 
 For the final run, I mixed the two approach by interlacing the two types of bots between rounds.  
 
-After training this run, The bot was very fun to fight, it is very lifelike and can fight well and is pretty challenging.  
+After training this run, The bot was very fun to fight, it is very lifelike and can fight well and is pretty challenging so this model was chosen.  
 
 * **Selection Justification:** The final model was chosen because it is challenging enough to be fun and not dumb-looking unlike the adversarial-like ones trained solely using rule-based agent. 
 
@@ -110,7 +111,7 @@ After training this run, The bot was very fun to fight, it is very lifelike and 
 * **Prediction Reasoning:** [SHAP/LIME output for 3 test cases, explained for non-technical users].
 
 ### 4. Model Deployment
-* **API Documentation:** model is embedded internally, but for API's sake is also available using the main.py fastapi see [INSERT FastAPI docs here] for documentation.
+* **API Documentation:** model is embedded internally inside the game, but for API's sake is also available using the main.py fastapi see [INSERT FastAPI docs here] for documentation.
 * **Scalability:** Runs on a per player basis on the client, horizontally scales by default no need for servers.
 
 ---
