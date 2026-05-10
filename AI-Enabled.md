@@ -84,48 +84,13 @@ The retraining pipeline supports incremental learning by training on smaller bat
 
 ## PART B: Proof-of-Concept ML Implementation
 
-### 1. Data Exploration & Fairness
-* **Data Characteristics:** vectors of position / velocities.
+### 1. Input Data Description and Exploration
+* **Data Characteristics:** vectors of position / velocities, Character orientation
 * **Fairness Analysis:** No sensitive features.
 
-### 2. Model Training & Experimentation
+### 2. Model Training Implementation
 * **Methodology:** For training, we used reinforcement learning, preprocessing by cliping to -1 to 1. Rewards given when heading towards enemy, reducing enemy health, and winning, and negative reward given for running away from enemy and health lost, or death.  
-* **Hyperparameters:**
-```yaml
-behaviors:
-  Basic:
-    trainer_type: ppo
-    hyperparameters:
-      batch_size: 64
-      buffer_size: 512
-      learning_rate: 0.0003
-      beta: 0.005
-      epsilon: 0.2
-      lambd: 0.95
-      num_epoch: 3
-      learning_rate_schedule: linear
-    network_settings:
-      normalize: false
-      hidden_units: 64
-      num_layers: 3
-      vis_encode_type: simple
-    reward_signals:
-      extrinsic:
-        gamma: 0.9
-        strength: 1.0
-    keep_checkpoints: 5
-    max_steps: 50000000
-    time_horizon: 64
-    summary_freq: 2000
-```
-* **Training loop:**  
-For training, we run a simulation simulating the agent fighting another agent. The other agent are of different types as shown below in the experimentation summary.  
-We give reward on enemy health lost, closing the distance, and winning the round.
-We subtract reward when the agent died, the agent retreats, or the agent loses health.   
-Once the agent or the enemy died or time is up, we reset the environment and start a new round and repeat.  
-The rest follows standard PPO training.  
-
-* **ML-agents Versioning and Experimentation:**  
+* **ML-agents Experimentation:**  
 
 ![image](./images/ai-enabled-summary.png)
 
@@ -144,7 +109,14 @@ After training this run, The bot was very fun to fight, it is very lifelike and 
 
 * **Selection Justification:** The final model was chosen because it is challenging enough to be fun and not dumb-looking unlike the adversarial-like ones trained solely using rule-based agent. 
 
-### 3. Explainability & Reasoning
+### 3. Model Fairness Analysis
+The model does not use sensitive demographic features such as gender, race, or age during training. The input features mainly consist of gameplay-related variables including character positions, velocities, action states, and orientation. Therefore, traditional demographic fairness concerns are not directly applicable to this project.
+
+However, gameplay-related bias may still occur if the training data overrepresents certain player strategies, movement patterns, or combat situations. For example, the AI may favor aggressive actions if the majority of training matches contain offensive playstyles. But that is intended so that the companion AI adapts to the player playstyle.
+
+### 4. Model Versioning and Experimentation
+
+### 5. Model Explainability
 * **Global Explainability:** The model primarily relies on spatial and movement-related features to make decisions during gameplay. The most influential features include the X and Y coordinates of both the player and enemy and their movement velocities. These inputs help the model determine relative positioning, distance, attack range, and movement direction. Decision boundaries are mainly formed around combat distance, vertical positioning, and movement prediction, allowing the AI to adapt its actions based on the current game state.  
 To help explain the model, we plot some graph using PCA and created a smaller inherently explainable models and trained it on the output of our model to get an idea of how it works:  
 
@@ -162,7 +134,7 @@ To get more info I looked at the tree:
 
 Interesting it only mainly uses, Walk Forward, Horizontal Slash, and Vertical Slash. The most influential attributes are the enemy positions and self positions, and self x velocity.  
 
-* **Prediction Reasoning:** 
+### 6. Prediction Reasoning
 1. ![](images/explain1.png)
 Here we can see that the model choosing **Horizontal Slash** based on mainly the x coordinates of enemies and self. This is because horizontal slash has a certain range requirements.  Furthermore, the Y coordinates is also considered because the move has very small height compared to vertical slash.  
 2. ![](images/explain2.png)
@@ -170,7 +142,7 @@ For isFlipped, it mainly uses Enemy X and Self X to orient itself towards the en
 3. ![](images/explain3.png)
 This uses same input as last explanation but I want to look at jump direction. you can see once again the X coordinates dominate as maybe if you are close enough, you might just want to attack instead but you might want to escape if you can't close the distance, the y coordinates is usedas well for the same reason above. the velocities are used a little to help predict where the enemy might go next.
 
-### 4. Model Deployment
+### 7. Model Deployment
 * **API Documentation:**
 
 While the model is primarily embedded within the game engine for low-latency performance, this **FastAPI** service (`main.py`) provides an external interface for remote inference and model interpretability.
