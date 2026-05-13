@@ -162,6 +162,14 @@ behaviors:
   Once the agent or the enemy died or time is up, we reset the environment and start a new round and repeat.  
   The rest follows standard PPO training.
 
+### 3. Model Fairness Analysis
+
+The model does not use sensitive demographic features such as gender, race, or age during training. The input features mainly consist of gameplay-related variables including character positions, velocities, action states, and orientation. Therefore, traditional demographic fairness concerns are not directly applicable to this project.
+
+However, gameplay-related bias may still occur if the training data overrepresents certain player strategies, movement patterns, or combat situations. For example, the AI may favor aggressive actions if the majority of training matches contain offensive playstyles. But that is intended so that the companion AI adapts to the player playstyle.
+
+### 4. Model Versioning and Experimentation
+
 - **ML-agents Versioning and Experimentation:**
 
 ![image](./images/ai-enabled-summary.png)
@@ -181,13 +189,6 @@ After training this run, The bot was very fun to fight, it is very lifelike and 
 
 - **Selection Justification:** The final model was chosen because it is challenging enough to be fun and not dumb-looking unlike the adversarial-like ones trained solely using rule-based agent.
 
-### 3. Model Fairness Analysis
-
-The model does not use sensitive demographic features such as gender, race, or age during training. The input features mainly consist of gameplay-related variables including character positions, velocities, action states, and orientation. Therefore, traditional demographic fairness concerns are not directly applicable to this project.
-
-However, gameplay-related bias may still occur if the training data overrepresents certain player strategies, movement patterns, or combat situations. For example, the AI may favor aggressive actions if the majority of training matches contain offensive playstyles. But that is intended so that the companion AI adapts to the player playstyle.
-
-### 4. Model Versioning and Experimentation
 
 ### 5. Model Explainability
 
