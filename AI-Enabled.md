@@ -285,13 +285,19 @@ When using the `/explain` endpoint, the following feature names are mapped to yo
 Moves the player made will affect their position/velocity allowing the AI agent to calculate its next moves.
 
 ### 2. Interface Contract
-* **Request Payload (JSON Schema):**
-* **Response Payload:**
-* **Error Handling:** [HTTP status codes and error formats].
-* **Sequence Diagram:** [End-to-end interaction flow].
+* **Request Payload (JSON Schema):** See above
+* **Response Payload:** See above
+* **Error Handling:** error 400 bad request if bad request payload.  
+* **Sequence Diagram:** ![](./images/sequence.svg)
 
 ### 3. Interface Testing
-* **Scenarios:** [Description and results of at least three test scenarios].
+* **Scenarios:** 
+1. Select move, lock in
+ Result AI plays move and everything works.  
+ 2. Select move, flip, then lock in.
+  Result AI plays move and everything works.
+  3. Select jump, select power and direction, then lock in.
+  Result Jump according to power and direction and everything works.
 * **Integration Challenges:** nil
 
 ---
